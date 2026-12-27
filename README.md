@@ -9,13 +9,15 @@ Tired of "Enter this verification code into the Chrome extension to enable Passw
 
 **It never sees your passwords.** It only reads the 6-digit code on screen and types it into Apple's own popup, when you ask.
 
+<img src="docs/demo.gif" width="800" alt="Clicking Fill types the six-digit code into the popup">
+
+*An illustration with a made-up code. The bar is the real one.*
+
 ## How it works
 
 1. Click the iCloud Passwords icon in your browser. Apple shows its code window, as usual.
 2. A small bar slides out below it: **Fill this code in Chrome?**
 3. Click **Fill**, or press ⌘↩. Done.
-
-<img src="docs/bar.png" width="420" alt="The bar when ready, while filling, and when done">
 
 AutoFillMyCode always waits for you. It never opens the popup or types a code by itself.
 
@@ -23,6 +25,8 @@ AutoFillMyCode always waits for you. It never opens the popup or types a code by
 
 - macOS 14 or later, on Apple silicon or Intel
 - Google Chrome or Microsoft Edge, with Apple's [iCloud Passwords](https://chromewebstore.google.com/detail/icloud-passwords/pejdijmoenmkgeppbflobdenhhabjlaj) extension
+
+So far it has been used with Chrome on macOS 26. Edge and older versions of macOS should work but are untested, so [reports are welcome](https://github.com/gustavogarci/autofillmycode/issues).
 
 It recognizes Apple's code window in every language Apple translates it into. AutoFillMyCode's own text is in English.
 
