@@ -14,24 +14,24 @@ func draw() {
     NSGradient(starting: color(0x0A5FE0), ending: color(0x3D9BFF))!.draw(in: tile, angle: 90)
 
     // Three code boxes. The last one is the click that finishes the job.
-    let width: CGFloat = 208, height: CGFloat = 268, gap: CGFloat = 34
+    let width: CGFloat = 218, height: CGFloat = 312, gap: CGFloat = 28
     let left = 512 - (width * 3 + gap * 2) / 2
     for index in 0..<3 {
         let box = NSRect(x: left + CGFloat(index) * (width + gap), y: 512 - height / 2, width: width, height: height)
-        (index < 2 ? NSColor.white : color(0x34D17B)).setFill()
+        (index < 2 ? NSColor.white : color(0xC4F53A)).setFill()
         NSBezierPath(roundedRect: box, xRadius: 54, yRadius: 54).fill()
         if index < 2 {
             color(0x0A5FE0).setFill()
-            NSBezierPath(ovalIn: NSRect(x: box.midX - 37, y: box.midY - 37, width: 74, height: 74)).fill()
+            NSBezierPath(ovalIn: NSRect(x: box.midX - 44, y: box.midY - 44, width: 88, height: 88)).fill()
         } else {
             let check = NSBezierPath()
-            check.move(to: NSPoint(x: box.midX - 56, y: box.midY - 4))
-            check.line(to: NSPoint(x: box.midX - 16, y: box.midY - 43))
-            check.line(to: NSPoint(x: box.midX + 56, y: box.midY + 43))
-            check.lineWidth = 34
+            check.move(to: NSPoint(x: box.midX - 61, y: box.midY - 5))
+            check.line(to: NSPoint(x: box.midX - 17, y: box.midY - 46))
+            check.line(to: NSPoint(x: box.midX + 61, y: box.midY + 46))
+            check.lineWidth = 46
             check.lineCapStyle = .round
             check.lineJoinStyle = .round
-            NSColor.white.setStroke()
+            color(0x0A3A8C).setStroke()
             check.stroke()
         }
     }
