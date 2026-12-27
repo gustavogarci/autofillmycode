@@ -34,7 +34,17 @@ It recognizes Apple's code window in every language Apple translates it into. Au
 
 ## Install
 
-There is no download yet. To build it yourself, you need Xcode:
+1. **[Download AutoFillMyCode](https://github.com/gustavogarci/autofillmycode/releases/latest/download/AutoFillMyCode.zip)** and open the zip.
+2. Move the app to your Applications folder and open it.
+3. Click **Allow Accessibility…** and turn on AutoFillMyCode in the list.
+
+The download is signed and notarized by Apple.
+
+AutoFillMyCode lives in the menu bar. You can hide the icon in Settings. To get back to Settings, open the app again.
+
+### Build it yourself
+
+You need Xcode:
 
 ```sh
 git clone https://github.com/gustavogarci/autofillmycode.git
@@ -43,9 +53,7 @@ cd autofillmycode
 open build/AutoFillMyCode.app
 ```
 
-Move the app to your Applications folder, open it, and click **Allow Accessibility…**.
-
-AutoFillMyCode lives in the menu bar. You can hide the icon in Settings. To get back to Settings, open the app again.
+If you switch between the download and your own build, remove AutoFillMyCode from the Accessibility list first, then allow it again.
 
 ## Is it safe?
 

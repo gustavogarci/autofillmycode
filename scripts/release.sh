@@ -13,7 +13,7 @@ swift test
 RELEASE=1 SIGNING_IDENTITY="$identity" ./scripts/build.sh
 
 app=build/AutoFillMyCode.app
-zip="build/AutoFillMyCode-$(<VERSION).zip"
+zip=build/AutoFillMyCode.zip # The website links to this exact name.
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 xcrun notarytool submit "$zip" --keychain-profile "${NOTARY_PROFILE:-autofillmycode}" --wait
