@@ -60,7 +60,10 @@ struct SettingsView: View {
 
     private var header: some View {
         VStack(spacing: 12 - BarView.margin) {
-            Text("AutoFillMyCode").font(.system(size: 22, weight: .bold))
+            // Two weights, because "llM" is hard to read in one.
+            Text("\(Text("AutoFill").fontWeight(.regular))\(Text("MyCode").fontWeight(.bold))")
+                .font(.system(size: 24, design: .rounded))
+                .accessibilityLabel("AutoFillMyCode")
             BarView(state: .ready("Chrome"))
                 .accessibilityHidden(true)
             Text(isAllowed ? "When Apple shows a code, click this bar or press ⌘↩." : "Fills in the iCloud Passwords code for you.")
