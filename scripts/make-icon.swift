@@ -11,17 +11,17 @@ func color(_ hex: Int) -> NSColor {
 func draw() {
     // Standard macOS icon shape on a 1024-point canvas.
     let tile = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 186, yRadius: 186)
-    NSGradient(starting: color(0x0A5FE0), ending: color(0x3D9BFF))!.draw(in: tile, angle: 90)
+    NSGradient(starting: color(0x0A46B4), ending: color(0x2C78EC))!.draw(in: tile, angle: 90)
 
     // Three code boxes. The last one is the click that finishes the job.
     let width: CGFloat = 218, height: CGFloat = 312, gap: CGFloat = 28
     let left = 512 - (width * 3 + gap * 2) / 2
     for index in 0..<3 {
         let box = NSRect(x: left + CGFloat(index) * (width + gap), y: 512 - height / 2, width: width, height: height)
-        (index < 2 ? NSColor.white : color(0xC4F53A)).setFill()
+        (index < 2 ? NSColor.white : color(0x7DF7B6)).setFill()
         NSBezierPath(roundedRect: box, xRadius: 54, yRadius: 54).fill()
         if index < 2 {
-            color(0x0A5FE0).setFill()
+            color(0x0A46B4).setFill()
             NSBezierPath(ovalIn: NSRect(x: box.midX - 44, y: box.midY - 44, width: 88, height: 88)).fill()
         } else {
             let check = NSBezierPath()
@@ -31,7 +31,7 @@ func draw() {
             check.lineWidth = 46
             check.lineCapStyle = .round
             check.lineJoinStyle = .round
-            color(0x0A3A8C).setStroke()
+            color(0x0A3480).setStroke()
             check.stroke()
         }
     }
