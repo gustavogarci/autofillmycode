@@ -66,7 +66,7 @@ final class Engine {
         // Only claim ⌘↩ while the browser or Apple's window is in front, so other apps keep it.
         let helperInFront = NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Helper.bundleID
         setHotKey(front == found.browser || helperInFront)
-        bar.show(problem.map(BarState.problem) ?? .ready, below: found.window)
+        bar.show(problem.map(BarState.problem) ?? .ready(found.browser.name), below: found.window)
     }
 
     private func findCode(for browser: Browser?) -> CodeWindow? {

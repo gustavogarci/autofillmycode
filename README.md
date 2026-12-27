@@ -12,8 +12,8 @@ Tired of "Enter this verification code into the Chrome extension to enable Passw
 ## How it works
 
 1. Click the iCloud Passwords icon in your browser. Apple shows its code window, as usual.
-2. A small bar appears below it: **Fill my code**.
-3. Click it, or press ⌘↩. Done.
+2. A small bar slides out below it: **Fill this code in Chrome?**
+3. Click **Fill**, or press ⌘↩. Done.
 
 <img src="docs/bar.png" width="420" alt="The bar when ready, while filling, and when done">
 
