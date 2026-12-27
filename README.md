@@ -1,0 +1,63 @@
+<img src="docs/icon.png" width="96" alt="FillMyCode icon">
+
+# FillMyCode
+
+*for iCloud Passwords in Chrome and Edge on Mac*
+
+Tired of "Enter this verification code into the Chrome extension to enable Password AutoFill"?
+**Click once and it's filled in.**
+
+**It never sees your passwords.** It only reads the 6-digit code on screen and types it into Apple's own popup, when you ask.
+
+## How it works
+
+1. Click the iCloud Passwords icon in your browser. Apple shows its code window, as usual.
+2. A small bar appears below it: **Click or ⌘↩ to fill**.
+3. Click it. Done.
+
+FillMyCode always waits for you. It never opens the popup or types a code by itself.
+
+## Requirements
+
+- macOS 14 or later, on Apple silicon or Intel
+- Google Chrome or Microsoft Edge, with Apple's [iCloud Passwords](https://chromewebstore.google.com/detail/icloud-passwords/pejdijmoenmkgeppbflobdenhhabjlaj) extension
+
+It recognizes Apple's code window in every language Apple translates it into. FillMyCode's own text is in English.
+
+## Install
+
+There is no download yet. To build it yourself, you need Xcode:
+
+```sh
+git clone https://github.com/gustavogarci/fillmycode.git
+cd fillmycode
+./scripts/build.sh
+open build/FillMyCode.app
+```
+
+Move the app to your Applications folder, open it, and click **Allow Accessibility…**.
+
+## Is it safe?
+
+Accessibility is a powerful permission, so you should be picky about which apps get it. Here is what FillMyCode does with it:
+
+- **Types only into Apple's popup.** It checks the browser's code signature, the extension's ID, and the six boxes, and checks again before every digit.
+- **Reads only Apple's code window.** It checks that the window belongs to Apple's own signed helper.
+- **Keeps nothing.** The code is never saved, logged, or copied to the clipboard.
+- **Never goes online.** There is no networking code, analytics, or updater.
+
+The app is small enough to read in one sitting. [SECURITY.md](SECURITY.md) covers the details and the limits.
+
+## If it doesn't fill
+
+The bar tells you what went wrong. If no bar appears, run this and include the output in an issue. It never reads or prints a code:
+
+```sh
+/Applications/FillMyCode.app/Contents/MacOS/FillMyCode --check
+```
+
+## Credits
+
+Based on [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong, which had the original idea and is the source of some of this code. Released under the [MIT License](LICENSE).
+
+FillMyCode is an independent project. It is not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.
