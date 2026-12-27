@@ -141,12 +141,17 @@ final class Engine {
         } else {
             filled = (target.window, target.code.hashValue)
             webAccessibility.disable()
-            // Leave "Filled" up for a moment before hiding the bar.
-            after(0.9) {
-                $0.isFilling = false
-                $0.reset()
-            }
+            finish(target.window, checks: 20)
         }
+    }
+
+    /// Shows "Filled" for up to half a second, but never longer than Apple's window stays open.
+    private func finish(_ window: AXUIElement, checks: Int) {
+        guard checks > 0, AX.frame(window) != nil else {
+            isFilling = false
+            return reset()
+        }
+        after(0.025) { $0.finish(window, checks: checks - 1) }
     }
 
     private func fail(_ message: String) {

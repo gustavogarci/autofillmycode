@@ -29,23 +29,18 @@ final class Bar: NSPanel {
     override var canBecomeMain: Bool { false }
 
     func show(_ state: BarState, below window: AXUIElement) {
+        // The bar never outlives Apple's window.
+        guard let target = AX.frame(window), let screen = NSScreen.screens.first else { return orderOut(nil) }
         let isAppearing = !isVisible
         if isAppearing { entrance += 1 }
         if isAppearing || content.rootView.state != state {
             content.rootView = BarView(state: state, entrance: entrance)
         }
         let size = content.fittingSize
-        var origin = NSPoint(x: frame.midX - size.width / 2, y: frame.minY)
-        if let target = AX.frame(window), let screen = NSScreen.screens.first {
-            // Accessibility measures from the top of the main screen, AppKit from the bottom.
-            let gap = 10 - BarView.margin
-            origin = NSPoint(x: target.midX - size.width / 2, y: screen.frame.maxY - target.maxY - size.height - gap)
-        } else if state != .done {
-            // Apple's window has closed. Only the "Filled" message may outlive it.
-            orderOut(nil)
-            return
-        }
-        let frame = NSRect(origin: origin, size: size)
+        // Accessibility measures from the top of the main screen, AppKit from the bottom.
+        let gap = 10 - BarView.margin
+        let frame = NSRect(x: target.midX - size.width / 2, y: screen.frame.maxY - target.maxY - size.height - gap,
+                           width: size.width, height: size.height)
         if isAppearing {
             enter(at: frame)
         } else if self.frame.size != size || (self.frame != frame && !isEntering) {
