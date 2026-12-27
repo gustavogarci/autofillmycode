@@ -27,10 +27,16 @@
   a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
   .hero { padding: 64px 0 44px; text-align: center; }
-  .hero img { width: 124px; height: 124px; }
+  .hero > img { width: 124px; height: 124px; }
   h1 { font-size: clamp(2.3rem, 9vw, 4rem); font-weight: 400; margin: 6px 0 14px; }
   .lead { font-size: clamp(1.1rem, 3.4vw, 1.35rem); color: var(--soft); max-width: 32em; margin-inline: auto; text-wrap: balance; }
   .actions { margin: 28px 0 12px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+  .coffee { display: inline-block; border-radius: 12px; }
+  .coffee img { display: block; width: 182px; height: 51px; }
+  .coffee:hover { filter: brightness(.95); }
+  .thanks { text-align: center; }
+  .thanks .coffee { margin-top: 18px; }
   .button { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #0a5fe0; color: #fff; font-weight: 600; text-decoration: none; }
   .button:hover { background: #0a4fbd; }
   .note { font-size: .93rem; color: var(--soft); }
@@ -59,7 +65,8 @@
     <img src="icon.png" alt="" width="124" height="124">
     <h1 aria-label="AutoFillMyCode">AutoFill<strong>MyCode</strong></h1>
     <p class="lead">Apple shows you a 6-digit code, then makes you retype it into Chrome. This Mac app fills it in with one click.</p>
-    <p class="actions"><a class="button" href="https://github.com/gustavogarci/autofillmycode">View on GitHub</a></p>
+    <p class="actions"><a class="button" href="https://github.com/gustavogarci/autofillmycode">View on GitHub</a>
+      <a class="coffee" href="https://buymeacoffee.com/gustavogarcia"><img src="coffee.png" alt="Buy me a coffee" width="182" height="51"></a></p>
     <p class="note">Free and open source. A ready-to-open download is coming soon.</p>
   </header>
 
@@ -98,14 +105,15 @@
     <p>So far it has been used with Chrome on macOS 26. Edge and older versions of macOS should work but are untested. If you try one, <a href="https://github.com/gustavogarci/autofillmycode/issues">tell us how it went</a>.</p>
   </section>
 
-  <section>
+  <section class="thanks">
     <h2>Say thanks</h2>
-    <p>AutoFillMyCode is free. If it saves you some typing, you can <a href="https://buymeacoffee.com/gustavogarcia">buy me a coffee</a>.</p>
+    <p>AutoFillMyCode is free. If it saves you some typing, you can buy me a coffee.</p>
+    <a class="coffee" href="https://buymeacoffee.com/gustavogarcia"><img src="coffee.png" alt="Buy me a coffee" width="182" height="51"></a>
   </section>
 </main>
 
 <footer>
-  <p>Made by <a href="https://github.com/gustavogarci">Gustavo Garcia</a>. Based on <a href="https://github.com/ZimengXiong/chromakey">Chromakey</a> by Zimeng Xiong. MIT License.</p>
+  <p>Made by <a href="https://github.com/gustavogarci">Gustavo Garcia</a>. Released under the <a href="https://github.com/gustavogarci/autofillmycode/blob/main/LICENSE">MIT License</a>.</p>
   <p>An independent project, not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.</p>
 </footer>
 </body>

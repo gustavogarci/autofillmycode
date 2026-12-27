@@ -9,6 +9,8 @@ Tired of "Enter this verification code into the Chrome extension to enable Passw
 
 **It never sees your passwords.** It only reads the 6-digit code on screen and types it into Apple's own popup, when you ask.
 
+<a href="https://buymeacoffee.com/gustavogarcia"><img src="docs/coffee.png" height="48" alt="Buy me a coffee"></a>
+
 <img src="docs/demo.gif" width="800" alt="Clicking Fill types the six-digit code into the popup">
 
 *An illustration with a made-up code. The bar is the real one.*
@@ -66,10 +68,12 @@ The bar tells you what went wrong. If no bar appears, run this and include the o
 
 ## Support
 
-AutoFillMyCode is free. If it saves you some typing, you can [buy me a coffee](https://buymeacoffee.com/gustavogarcia). A star helps too.
+AutoFillMyCode is free. If it saves you some typing, you can buy me a coffee. A star helps too.
 
-## Credits
+<a href="https://buymeacoffee.com/gustavogarcia"><img src="docs/coffee.png" height="48" alt="Buy me a coffee"></a>
 
-Based on [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong, which had the original idea and is the source of some of this code. Released under the [MIT License](LICENSE).
+## License
+
+[MIT](LICENSE). Includes some code from [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong.
 
 AutoFillMyCode is an independent project. It is not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.
