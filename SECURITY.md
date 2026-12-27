@@ -26,7 +26,7 @@ You clicked the bar or pressed ⌘↩, and then, checked again before every digi
 - **Keystrokes go to the browser, not to one box.** If focus moves in the instant between a check and a keystroke, one digit could land elsewhere. The next check then stops the rest.
 - **The code stays in memory** while its window is open and isn't explicitly wiped.
 
-The app this is based on was reviewed with an AI assistant, which also helped write this version. Neither has had an independent professional audit.
+An AI assistant helped write and check this app. It has not had an independent professional audit.
 
 ## Reporting a problem
 

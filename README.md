@@ -74,6 +74,6 @@ AutoFillMyCode is free. If it saves you some typing, you can buy me a coffee. A 
 
 ## License
 
-[MIT](LICENSE). Includes some code from [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong.
+[MIT](LICENSE)
 
 AutoFillMyCode is an independent project. It is not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.
