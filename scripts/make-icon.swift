@@ -11,37 +11,27 @@ func color(_ hex: Int) -> NSColor {
 func draw() {
     // Standard macOS icon shape on a 1024-point canvas.
     let tile = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 186, yRadius: 186)
-    NSGradient(starting: color(0x2B2F77), ending: color(0x5B5FEF))!.draw(in: tile, angle: 90)
+    NSGradient(starting: color(0x0A5FE0), ending: color(0x3D9BFF))!.draw(in: tile, angle: 90)
 
-    // Six boxes in two rows. The last one is the click that finishes the job.
-    let side: CGFloat = 188, gap: CGFloat = 40
-    let left = 512 - (side * 3 + gap * 2) / 2, bottom = 512 - (side * 2 + gap) / 2
-    for index in 0..<6 {
-        let x = left + CGFloat(index % 3) * (side + gap)
-        let y = bottom + (index < 3 ? side + gap : 0)
-        let box = NSBezierPath(roundedRect: NSRect(x: x, y: y, width: side, height: side), xRadius: 44, yRadius: 44)
-        if index < 5 {
-            NSColor.white.withAlphaComponent(0.95).setFill()
-            box.fill()
-            color(0x3A3E9C).setFill()
-            NSBezierPath(ovalIn: NSRect(x: x + side / 2 - 28, y: y + side / 2 - 28, width: 56, height: 56)).fill()
+    // Three code boxes. The last one is the click that finishes the job.
+    let width: CGFloat = 208, height: CGFloat = 268, gap: CGFloat = 34
+    let left = 512 - (width * 3 + gap * 2) / 2
+    for index in 0..<3 {
+        let box = NSRect(x: left + CGFloat(index) * (width + gap), y: 512 - height / 2, width: width, height: height)
+        (index < 2 ? NSColor.white : color(0x34D17B)).setFill()
+        NSBezierPath(roundedRect: box, xRadius: 54, yRadius: 54).fill()
+        if index < 2 {
+            color(0x0A5FE0).setFill()
+            NSBezierPath(ovalIn: NSRect(x: box.midX - 37, y: box.midY - 37, width: 74, height: 74)).fill()
         } else {
-            NSGraphicsContext.saveGraphicsState()
-            let glow = NSShadow()
-            glow.shadowColor = color(0x3DF5A0).withAlphaComponent(0.8)
-            glow.shadowBlurRadius = 60
-            glow.set()
-            color(0x2EE28F).setFill()
-            box.fill()
-            NSGraphicsContext.restoreGraphicsState()
             let check = NSBezierPath()
-            check.move(to: NSPoint(x: x + 50, y: y + 94))
-            check.line(to: NSPoint(x: x + 82, y: y + 60))
-            check.line(to: NSPoint(x: x + 140, y: y + 130))
-            check.lineWidth = 26
+            check.move(to: NSPoint(x: box.midX - 56, y: box.midY - 4))
+            check.line(to: NSPoint(x: box.midX - 16, y: box.midY - 43))
+            check.line(to: NSPoint(x: box.midX + 56, y: box.midY + 43))
+            check.lineWidth = 34
             check.lineCapStyle = .round
             check.lineJoinStyle = .round
-            color(0x123D2B).setStroke()
+            NSColor.white.setStroke()
             check.stroke()
         }
     }

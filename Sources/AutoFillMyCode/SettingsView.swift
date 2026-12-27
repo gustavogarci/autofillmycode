@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var showsMenuBarIcon: Bool
     @State private var startsAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginProblem: String?
+    @Environment(\.colorScheme) private var colorScheme
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     init(engine: Engine, menuBar: MenuBar) {
@@ -59,15 +60,15 @@ struct SettingsView: View {
 
     private var header: some View {
         VStack(spacing: 12 - BarView.margin) {
-            Text("AutoFillMyCode").font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+            Text("AutoFillMyCode").font(.system(size: 22, weight: .bold))
             BarView(state: .ready("Chrome"))
                 .accessibilityHidden(true)
             Text(isAllowed ? "When Apple shows a code, click this bar or press ⌘↩." : "Fills in the iCloud Passwords code for you.")
-                .font(.callout).foregroundStyle(.white.opacity(0.85))
+                .font(.callout).foregroundStyle(.primary.opacity(0.65))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 24)
-        .background(LinearGradient(colors: [Color(red: 0.13, green: 0.14, blue: 0.36), Color(red: 0.21, green: 0.22, blue: 0.58)],
+        .background(LinearGradient(colors: [.accentColor.opacity(colorScheme == .dark ? 0.34 : 0.26), .accentColor.opacity(0)],
                                    startPoint: .top, endPoint: .bottom))
     }
 

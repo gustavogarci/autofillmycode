@@ -54,12 +54,12 @@ final class MenuBar: NSObject, NSMenuDelegate {
     @objc private func settings() { openSettings() }
     @objc private func quit() { NSApp.terminate(nil) }
 
-    /// Six small boxes with the last one solid, matching the app icon.
+    /// Three small boxes with the last one solid, matching the app icon.
     static let icon: NSImage = {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
-            for index in 0..<6 {
-                let box = NSRect(x: 1 + CGFloat(index % 3) * 5.75, y: 3.5 + CGFloat(index / 3) * 6, width: 4.5, height: 5)
-                NSColor.black.withAlphaComponent(index == 5 ? 1 : 0.5).setFill()
+            for index in 0..<3 {
+                let box = NSRect(x: 1 + CGFloat(index) * 5.75, y: 5.5, width: 4.5, height: 7)
+                NSColor.black.withAlphaComponent(index == 2 ? 1 : 0.5).setFill()
                 NSBezierPath(roundedRect: box, xRadius: 1.4, yRadius: 1.4).fill()
             }
             return true
