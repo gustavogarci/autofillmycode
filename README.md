@@ -64,6 +64,10 @@ The bar tells you what went wrong. If no bar appears, run this and include the o
 /Applications/AutoFillMyCode.app/Contents/MacOS/AutoFillMyCode --check
 ```
 
+## Support
+
+AutoFillMyCode is free. If it saves you some typing, you can [buy me a coffee](https://buymeacoffee.com/gustavogarcia). A star helps too.
+
 ## Credits
 
 Based on [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong, which had the original idea and is the source of some of this code. Released under the [MIT License](LICENSE).
