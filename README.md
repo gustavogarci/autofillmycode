@@ -1,6 +1,6 @@
-<img src="docs/icon.png" width="96" alt="FillMyCode icon">
+<img src="docs/icon.png" width="96" alt="AutoFillMyCode icon">
 
-# FillMyCode
+# AutoFillMyCode
 
 *for iCloud Passwords in Chrome and Edge on Mac*
 
@@ -12,34 +12,38 @@ Tired of "Enter this verification code into the Chrome extension to enable Passw
 ## How it works
 
 1. Click the iCloud Passwords icon in your browser. Apple shows its code window, as usual.
-2. A small bar appears below it: **Click or ⌘↩ to fill**.
-3. Click it. Done.
+2. A small bar appears below it: **Fill my code**.
+3. Click it, or press ⌘↩. Done.
 
-FillMyCode always waits for you. It never opens the popup or types a code by itself.
+<img src="docs/bar.png" width="420" alt="The bar when ready, while filling, and when done">
+
+AutoFillMyCode always waits for you. It never opens the popup or types a code by itself.
 
 ## Requirements
 
 - macOS 14 or later, on Apple silicon or Intel
 - Google Chrome or Microsoft Edge, with Apple's [iCloud Passwords](https://chromewebstore.google.com/detail/icloud-passwords/pejdijmoenmkgeppbflobdenhhabjlaj) extension
 
-It recognizes Apple's code window in every language Apple translates it into. FillMyCode's own text is in English.
+It recognizes Apple's code window in every language Apple translates it into. AutoFillMyCode's own text is in English.
 
 ## Install
 
 There is no download yet. To build it yourself, you need Xcode:
 
 ```sh
-git clone https://github.com/gustavogarci/fillmycode.git
-cd fillmycode
+git clone https://github.com/gustavogarci/autofillmycode.git
+cd autofillmycode
 ./scripts/build.sh
-open build/FillMyCode.app
+open build/AutoFillMyCode.app
 ```
 
 Move the app to your Applications folder, open it, and click **Allow Accessibility…**.
 
+AutoFillMyCode lives in the menu bar. You can hide the icon in Settings. To get back to Settings, open the app again.
+
 ## Is it safe?
 
-Accessibility is a powerful permission, so you should be picky about which apps get it. Here is what FillMyCode does with it:
+Accessibility is a powerful permission, so you should be picky about which apps get it. Here is what AutoFillMyCode does with it:
 
 - **Types only into Apple's popup.** It checks the browser's code signature, the extension's ID, and the six boxes, and checks again before every digit.
 - **Reads only Apple's code window.** It checks that the window belongs to Apple's own signed helper.
@@ -53,11 +57,11 @@ The app is small enough to read in one sitting. [SECURITY.md](SECURITY.md) cover
 The bar tells you what went wrong. If no bar appears, run this and include the output in an issue. It never reads or prints a code:
 
 ```sh
-/Applications/FillMyCode.app/Contents/MacOS/FillMyCode --check
+/Applications/AutoFillMyCode.app/Contents/MacOS/AutoFillMyCode --check
 ```
 
 ## Credits
 
 Based on [Chromakey](https://github.com/ZimengXiong/chromakey) by Zimeng Xiong, which had the original idea and is the source of some of this code. Released under the [MIT License](LICENSE).
 
-FillMyCode is an independent project. It is not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.
+AutoFillMyCode is an independent project. It is not affiliated with or endorsed by Apple, Google, or Microsoft. iCloud is a service mark of Apple Inc.

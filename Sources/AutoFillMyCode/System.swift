@@ -1,6 +1,6 @@
 import AppKit
 import ApplicationServices
-import FillMyCodeCore
+import AutoFillMyCodeCore
 import Security
 
 /// Small wrappers around the Accessibility API.

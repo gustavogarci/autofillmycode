@@ -2,7 +2,7 @@
 # Builds, notarizes, and zips a release. Publishes nothing.
 #
 # Needs a "Developer ID Application" certificate, and notary credentials saved once with:
-#   xcrun notarytool store-credentials fillmycode
+#   xcrun notarytool store-credentials autofillmycode
 set -euo pipefail
 cd "${0:A:h}/.."
 
@@ -12,11 +12,11 @@ identity=$(security find-identity -v -p codesigning | awk '/"Developer ID Applic
 swift test
 RELEASE=1 SIGNING_IDENTITY="$identity" ./scripts/build.sh
 
-app=build/FillMyCode.app
-zip="build/FillMyCode-$(<VERSION).zip"
+app=build/AutoFillMyCode.app
+zip="build/AutoFillMyCode-$(<VERSION).zip"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
-xcrun notarytool submit "$zip" --keychain-profile "${NOTARY_PROFILE:-fillmycode}" --wait
+xcrun notarytool submit "$zip" --keychain-profile "${NOTARY_PROFILE:-autofillmycode}" --wait
 xcrun stapler staple "$app"
 spctl --assess --type execute --verbose "$app"
 rm -f "$zip"

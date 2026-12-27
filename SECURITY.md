@@ -15,8 +15,8 @@ You clicked the bar or pressed ⌘↩, and then, checked again before every digi
 ## What the app can access
 
 - **Accessibility** is its only special permission. It uses it to read Apple's code window, find the popup's boxes, and type.
-- While a code is showing, it asks the browser to make web content visible to accessibility apps, because Chromium hides the popup otherwise. Other apps you have given Accessibility access could read page content during that time. It is turned off again when the code window closes. If FillMyCode is force quit at that moment, it stays on until the browser restarts.
-- It stores one setting: whether it is paused. It adds a login item only if you turn that on.
+- While a code is showing, it asks the browser to make web content visible to accessibility apps, because Chromium hides the popup otherwise. Other apps you have given Accessibility access could read page content during that time. It is turned off again when the code window closes. If AutoFillMyCode is force quit at that moment, it stays on until the browser restarts.
+- It stores two settings: whether it is paused, and whether the menu bar icon is hidden. It adds a login item only if you turn that on.
 - It has no entitlements, no networking code, and no third-party dependencies, and uses the hardened runtime.
 
 ## Known limits

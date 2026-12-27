@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.gustavogarci.fillmycode</string>
+	<string>io.github.gustavogarci.autofillmycode</string>
 	<key>CFBundleName</key>
-	<string>FillMyCode</string>
+	<string>AutoFillMyCode</string>
 	<key>CFBundleExecutable</key>
-	<string>FillMyCode</string>
+	<string>AutoFillMyCode</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>

@@ -1,9 +1,10 @@
 import AppKit
-import FillMyCodeCore
+import AutoFillMyCodeCore
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let engine = Engine()
+    private lazy var menuBar = MenuBar(engine: engine) { [weak self] in self?.showSettings() }
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -11,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let openedAtLogin = event?.eventID == AEEventID(kAEOpenApplication)
             && event?.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue == OSType(keyAELaunchedAsLogInItem)
         engine.start()
+        menuBar.update()
         if !openedAtLogin || !AXIsProcessTrusted() { showSettings() }
     }
 
@@ -23,8 +25,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showSettings() {
         if window == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(engine: engine)))
-            window.title = "FillMyCode"
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(engine: engine, menuBar: menuBar)))
+            window.title = "AutoFillMyCode"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.center()
@@ -35,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// `FillMyCode --check` prints what the app can recognize on this Mac. It never reads or prints a code.
+/// `AutoFillMyCode --check` prints what the app can recognize on this Mac. It never reads or prints a code.
 func printCheck() {
     let trust = Trust()
     print("macOS \(ProcessInfo.processInfo.operatingSystemVersionString)")

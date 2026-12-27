@@ -1,6 +1,6 @@
 import AppKit
 import Carbon
-import FillMyCodeCore
+import AutoFillMyCodeCore
 
 /// Watches for Apple's code window and, only when the user asks, types the code into Apple's popup.
 final class Engine {
@@ -66,7 +66,7 @@ final class Engine {
         // Only claim ⌘↩ while the browser or Apple's window is in front, so other apps keep it.
         let helperInFront = NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Helper.bundleID
         setHotKey(front == found.browser || helperInFront)
-        bar.show(problem ?? "Click or ⌘↩ to fill", below: found.window)
+        bar.show(problem.map(BarState.problem) ?? .ready, below: found.window)
     }
 
     private func findCode(for browser: Browser?) -> CodeWindow? {
@@ -91,7 +91,7 @@ final class Engine {
         guard !isFilling, let target = pending else { return }
         isFilling = true
         setHotKey(false)
-        bar.show("Filling…", below: target.window)
+        bar.show(.filling(0), below: target.window)
         waitUntilReady(target, attempts: 40)
     }
 
@@ -135,12 +135,17 @@ final class Engine {
             event.keyboardSetUnicodeString(stringLength: 1, unicodeString: &digit)
             event.postToPid(now.pid)
         }
+        bar.show(box < 5 ? .filling(box + 1) : .done, below: target.window)
         if box < 5 {
             after(0.05) { $0.type(target, into: popup, box: box + 1) }
         } else {
             filled = (target.window, target.code.hashValue)
-            isFilling = false
-            reset()
+            webAccessibility.disable()
+            // Leave "Filled" up for a moment before hiding the bar.
+            after(0.9) {
+                $0.isFilling = false
+                $0.reset()
+            }
         }
     }
 

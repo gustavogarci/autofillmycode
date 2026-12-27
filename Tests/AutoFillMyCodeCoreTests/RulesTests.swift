@@ -1,5 +1,5 @@
 import XCTest
-@testable import FillMyCodeCore
+@testable import AutoFillMyCodeCore
 
 final class RulesTests: XCTestCase {
     let chrome = Browser.all[0]

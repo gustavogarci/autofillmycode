@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds build/FillMyCode.app for Apple silicon and Intel. Downloads nothing.
+# Builds build/AutoFillMyCode.app for Apple silicon and Intel. Downloads nothing.
 # Set SIGNING_IDENTITY to choose a certificate; otherwise the best one available is used.
 set -euo pipefail
 cd "${0:A:h}/.."
@@ -17,14 +17,14 @@ fi
 [[ -n "$identity" ]] || identity="-"
 
 flags=(-c release --arch arm64 --arch x86_64)
-swift build "${flags[@]}" --product FillMyCode
-binary="$(swift build "${flags[@]}" --show-bin-path)/FillMyCode"
+swift build "${flags[@]}" --product AutoFillMyCode
+binary="$(swift build "${flags[@]}" --show-bin-path)/AutoFillMyCode"
 
-app=build/FillMyCode.app
+app=build/AutoFillMyCode.app
 rm -rf "$app" build/AppIcon.iconset
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp "$binary" "$app/Contents/MacOS/FillMyCode"
-strip -x "$app/Contents/MacOS/FillMyCode"
+cp "$binary" "$app/Contents/MacOS/AutoFillMyCode"
+strip -x "$app/Contents/MacOS/AutoFillMyCode"
 swift scripts/make-icon.swift build/AppIcon.iconset
 iconutil -c icns build/AppIcon.iconset -o "$app/Contents/Resources/AppIcon.icns"
 cp LICENSE "$app/Contents/Resources/LICENSE"

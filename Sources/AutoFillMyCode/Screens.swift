@@ -1,6 +1,6 @@
 import AppKit
 import ApplicationServices
-import FillMyCodeCore
+import AutoFillMyCodeCore
 
 /// Apple's window showing the verification code.
 struct CodeWindow {

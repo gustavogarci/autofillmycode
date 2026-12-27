@@ -1,6 +1,6 @@
 import Foundation
 
-/// A browser FillMyCode is willing to type into, identified by its code signature.
+/// A browser AutoFillMyCode is willing to type into, identified by its code signature.
 public struct Browser: Equatable, Sendable {
     public let name: String
     public let bundleID: String

@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "FillMyCode",
+    name: "AutoFillMyCode",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "FillMyCodeCore"),
-        .executableTarget(name: "FillMyCode", dependencies: ["FillMyCodeCore"]),
-        .testTarget(name: "FillMyCodeCoreTests", dependencies: ["FillMyCodeCore"]),
+        .target(name: "AutoFillMyCodeCore"),
+        .executableTarget(name: "AutoFillMyCode", dependencies: ["AutoFillMyCodeCore"]),
+        .testTarget(name: "AutoFillMyCodeCoreTests", dependencies: ["AutoFillMyCodeCore"]),
     ]
 )
